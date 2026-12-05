@@ -470,6 +470,30 @@ class ChecksWeaverEncounters(Choice):
 
 #################################################################
 # DIFFICULTY SETTINGS
+class DifficultyPlatforming(Choice):
+    """
+    Determines the items you are expected to acquire before some more difficult checks / areas enter logic.
+    For example, some jumps that require more advanced movement tech than the current difficulty allows
+    will need something extra such as the Explosive Jump Perk before they enter logic. If the items needed to
+    grant logical access to a check are not in the item pool, the check will not be generated at all.
+
+    **Easy**: Good for players still new to the game. You aren't expected to use any tricks that you might not have learned in a first playthrough,
+        nor are you expected to bring a far away creature or item to help.
+
+    **Medium**: Some basic movement tech such as down spears, roll pounces, throw boosting, or Squidcada starve-flight may be needed.
+        You are also expected to utilize creatures and items that can be found in the same region as the relevant area.
+
+    **Hard**: With only a few exceptions, if the jump is possible, it is in logic.
+        You are expected to utilize any creatures that you can reach from nearby regions.
+    """
+    display_name = "Platforming difficulty"
+    option_easy = 0
+    option_medium = 1
+    option_hard = 2
+
+    default = 1
+
+
 class DifficultyHunter(Range):
     """The number of different types of meats that must be available before The Hunter can be logically required.
     Higher numbers are easier."""
@@ -1047,6 +1071,7 @@ class RainWorldOptions(PerGameCommonOptions, DeathLinkMixin):
 
     #################################################################
     # DIFFICULTY SETTINGS
+    difficulty_platforming: DifficultyPlatforming
     difficulty_monk: DifficultyMonk
     difficulty_hunter: DifficultyHunter
     difficulty_outlaw: DifficultyOutlaw
@@ -1058,8 +1083,9 @@ class RainWorldOptions(PerGameCommonOptions, DeathLinkMixin):
     difficulty_echo_low_karma: DifficultyEchoLowKarma
 
     group_difficulty = [
-        ProgressionBalancing, Accessibility, DifficultyMonk, DifficultyHunter, DifficultyOutlaw, DifficultyNomad,
-        DifficultyChieftain, DifficultyGlow, DifficultyExtremeThreats, DifficultySubmerged, DifficultyEchoLowKarma,
+        ProgressionBalancing, Accessibility, DifficultyPlatforming, DifficultyMonk, DifficultyHunter, DifficultyOutlaw,
+        DifficultyNomad, DifficultyChieftain, DifficultyGlow, DifficultyExtremeThreats, DifficultySubmerged,
+        DifficultyEchoLowKarma,
     ]
 
     #################################################################

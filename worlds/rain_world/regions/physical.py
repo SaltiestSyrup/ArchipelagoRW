@@ -7,7 +7,7 @@ from ..options import RainWorldOptions, WhichCampaign, DifficultySubmerged, Expe
 from .classes import ConnectionData, PhysicalRegion
 
 
-def _generate(options: RainWorldOptions) -> list[PhysicalRegion | ConnectionData]:
+def _generate() -> list[PhysicalRegion | ConnectionData]:
     ret = []
     for region, region_data in static_data["MSC_Watcher"].items():
         rooms = set(region_data.keys())
@@ -20,7 +20,9 @@ def _generate(options: RainWorldOptions) -> list[PhysicalRegion | ConnectionData
                 filt = {r for r in rooms if "CAVE" in r or "PUMP" in r or r in ("SU_VR1", "SU_PS1", "SU_S05", "SU_PMPSTATION01")}
                 remainder = rooms.difference(filt).difference(tutorial).difference(spearspawn)
 
-                filtration_cond = rule_helpers.can_explosive_jump | rule_helpers.saint
+                filtration_cond = (rule_helpers.saint
+                                   | (rule_helpers.medium & rule_helpers.can_explosive_jump)
+                                   | rule_helpers.hard)
 
                 ret += [
                     PhysicalRegion("Outskirts", "SU", remainder),
@@ -93,12 +95,17 @@ def _generate(options: RainWorldOptions) -> list[PhysicalRegion | ConnectionData
             case "SS":
                 # Citizen ID Drone needed to guarantee Five Pebbles can't kill you trying to backtrack through the chamber.
                 above = {"GATE_SS_UW[SS]", "SS_D08", "SS_S04", "SS_E08", "SS_D07", "SS_AI"}
+
+                pebbles_cond = (Has("Citizen ID Drone")
+                                | (rule_helpers.medium & rule_helpers.has_perk("Explosive Jump Perk") & rule_helpers.not_spearmaster)
+                                | (rule_helpers.hard & (rule_helpers.not_spearmaster | rule_helpers.has_perk("Explosive Jump Perk"))))
+
                 ret += [
                     PhysicalRegion("Five Pebbles", "SS", rooms.difference(above)),
                     PhysicalRegion("Five Pebbles above puppet", "SS^", above),
                     ConnectionData("Five Pebbles", "Five Pebbles above puppet", "Out the access shaft"),
                     ConnectionData("Five Pebbles above puppet", "Five Pebbles", "Backwards through puppet room",
-                                   Has("Citizen ID Drone"))
+                                   pebbles_cond)
                 ]
 
             case "VS":
@@ -147,7 +154,8 @@ def _generate(options: RainWorldOptions) -> list[PhysicalRegion | ConnectionData
 
                     # Westward through Underhang is not terribly reasonable for Rivulet.
                     ConnectionData("Eastern Underhang + The Leg", "Western Underhang", "UW_A05 to UW_C02",
-                                   True_() & OptionFilter(WhichCampaign, WhichCampaign.option_rivulet, operator="ne")),
+                                   rule_helpers.not_rivulet | rule_helpers.can_explosive_jump
+                                   | rule_helpers.medium | rule_helpers.hard),
                 ]
 
             case "SL":
@@ -159,12 +167,12 @@ def _generate(options: RainWorldOptions) -> list[PhysicalRegion | ConnectionData
                 near_submerged_gate = {"SL_C15", "SL_WALL02", "SL_WALL05", "SL_S15", "GATE_MS_SL[SL]"}
                 remainder = rooms.difference(broken_precipice).difference(above_moon).difference(near_submerged_gate)
 
+                above_moon_cond = (rule_helpers.saint
+                                   | (Has("Rarefaction Cell") & rule_helpers.is_agile & rule_helpers.medium)
+                                   | rule_helpers.hard)
                 submerged_cond = (rule_helpers.submerged_should_populate
-                        & (Has("Aquatic Perk",
-                               options=[OptionFilter(ExpeditionPerks, "Aquatic Perk", operator="contains")],
-                               filtered_resolution=True)
-                           | rule_helpers.rivulet
-                           | OptionFilter(DifficultySubmerged, DifficultySubmerged.option_off)))
+                                  & (rule_helpers.is_aquatic
+                                     | OptionFilter(DifficultySubmerged, DifficultySubmerged.option_off)))
 
                 ret += [
                     PhysicalRegion("Shoreline", "SL", remainder),
@@ -176,7 +184,7 @@ def _generate(options: RainWorldOptions) -> list[PhysicalRegion | ConnectionData
                     ConnectionData("Shoreline near gate to Submerged", "Shoreline", "Leaving Submerged"),
 
                     ConnectionData("Shoreline", "Shoreline above puppet", "Exit top of puppet room",
-                                   rule_helpers.saint),
+                                   above_moon_cond),
                     # If Submerged has no checks, swimming down towards the gate is not in logic.
                     ConnectionData("Shoreline", "Shoreline near gate to Submerged",
                                    "Entering towards Submerged", submerged_cond)
@@ -268,5 +276,5 @@ def _generate(options: RainWorldOptions) -> list[PhysicalRegion | ConnectionData
     return ret
 
 
-def generate(options: RainWorldOptions):
-    return _generate(options)
+def generate():
+    return _generate()

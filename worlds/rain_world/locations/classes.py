@@ -3,6 +3,7 @@ from typing import Optional, Callable
 from BaseClasses import MultiWorld, Location, LocationProgressType
 from rule_builder.rules import Rule, Has, True_
 from ..game_data.bitflag import ScugFlagMap
+from ..game_data.hardcode import hardcoded_room_loc_rules
 from ..game_data.watcher import watcher_high_up_shinies
 from ..options import RainWorldOptions
 from ..constants import FIRST_ID
@@ -73,6 +74,10 @@ class RoomLocation(LocationData):
     def pre_generate(self, player: int, multiworld: MultiWorld, options: RainWorldOptions) -> bool:
         self.region = room_to_region[self.room]
 
+        if self.full_name in hardcoded_room_loc_rules:
+            self.access_condition = hardcoded_room_loc_rules[self.full_name]
+            if self.access_condition.resolve(multiworld.worlds[player]).always_false:
+                return False
         if not options.submerged_should_populate:
             if self.region in ("Submerged Superstructure", "Bitter Aerie", "Shoreline above puppet room",
                                "Shoreline near gate to Submerged"):

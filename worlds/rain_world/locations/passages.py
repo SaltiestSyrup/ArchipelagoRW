@@ -2,7 +2,7 @@ from typing import Callable
 
 from rule_builder.field_resolvers import FromOption
 from rule_builder.options import OptionFilter
-from rule_builder.rules import Rule, Has, HasAny, HasAll, HasFromList, CanReachLocation, And
+from rule_builder.rules import Rule, Has, HasAny, HasAll, HasFromList, CanReachLocation, And, HasAnyCount
 from .classes import Passage, LocationData, AbstractLocation
 from .. import game_data
 from ..conditions import rule_helpers
@@ -69,7 +69,7 @@ def generate_cond_monk(options: RainWorldOptions) -> Rule:
 
 #################################################################
 # MOTHER
-cond_mother = HasAny(*[f"Access-{region}" for region in game_data.general.slugpup_normal_regions])
+cond_mother = HasFromList(*[f"Access-{region}" for region in game_data.general.slugpup_normal_regions], count=2)
 
 
 #################################################################
