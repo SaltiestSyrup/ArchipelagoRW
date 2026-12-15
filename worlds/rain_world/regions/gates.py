@@ -1,6 +1,7 @@
 from BaseClasses import Region
 from rule_builder.rules import True_, Has, False_, HasAll, Rule, HasGroup
 from .classes import room_to_region
+from ..conditions.rule_helpers import Perks
 from ..options import RainWorldOptions
 from ..game_data.general import scugs_all, accessible_gates, region_code_to_name, direct_alternate_regions
 from ...AutoWorld import World
@@ -121,7 +122,7 @@ class GateData:
             if options.metropolis_should_populate:
                 left = HasAll("The Mark", "Citizen ID Drone")
                 if options.checks_metropolis == 1 and options.starting_scug != "Artificer":
-                    left &= Has("Explosive Jump Perk")
+                    left &= Has(Perks.ExpJump.value)
             else:
                 left = False_()
 

@@ -1,5 +1,6 @@
 from rule_builder.rules import Rule
 from worlds.rain_world.conditions import rule_helpers
+from worlds.rain_world.conditions.rule_helpers import Perks
 
 
 def apply_hardcoded_exceptions(data: dict):
@@ -37,9 +38,9 @@ def apply_hardcoded_exceptions(data: dict):
 
 hardcoded_room_loc_rules : dict[str, Rule] = {
     "Garbage Wastes - Arena Token - Brother Long Legs":
-        rule_helpers.has_perk("Aquatic Perk") | rule_helpers.not_artificer | rule_helpers.medium | rule_helpers.hard,
+        rule_helpers.has_perk(Perks.Aquatic) | rule_helpers.not_artificer | rule_helpers.medium | rule_helpers.hard,
     "Garbage Wastes - Arena Token - Red Lizard":
-        rule_helpers.has_perk("Aquatic Perk") | rule_helpers.medium | rule_helpers.hard,
+        rule_helpers.has_perk(Perks.Aquatic) | rule_helpers.medium | rule_helpers.hard,
     "Shoreline - Arena Token - Jellyfish":
         rule_helpers.can_explosive_jump | rule_helpers.is_agile
         | rule_helpers.medium | rule_helpers.hard

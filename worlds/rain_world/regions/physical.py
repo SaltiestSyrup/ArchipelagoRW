@@ -1,9 +1,10 @@
 from rule_builder.options import OptionFilter
 from rule_builder.rules import Has, True_
 from ..conditions import rule_helpers
+from ..conditions.rule_helpers import Perks
 from ..game_data.general import region_code_to_name
 from ..game_data import static_data
-from ..options import RainWorldOptions, WhichCampaign, DifficultySubmerged, ExpeditionPerks
+from ..options import WhichCampaign, DifficultySubmerged
 from .classes import ConnectionData, PhysicalRegion
 
 
@@ -68,13 +69,20 @@ def _generate() -> list[PhysicalRegion | ConnectionData]:
                 ]
 
             case "SB":
-                # Not in logic (except for Saint) to go back up the SB ravine.
+                # The SB_ravine pearl is not as difficult as climbing the whole thing,
+                # but we can't give early access to SB_F03 because of the chatlog. Free OoL check, whatever
                 ravine = {"SB_A10", "SB_F03", "SB_TOPSIDE", "SB_S09", "GATE_LF_SB[SB]"}
                 filt = {"SB_C05", "SB_C06", "SB_S03", "SB_S04", "SB_D04", "SB_F02", "SB_I01", "SB_E07", "SB_C10", "SB_S01",
                         "SB_B04", "SB_S10", "SB_G04", "GATE_SB_VS[SB]", "SB_F01", "SB_J03", "GATE_DS_SB[SB]", "SB_S02"}
                 depths = {"SB_E05", "SB_A14", "SB_D02", "SB_E03", "SB_A07", "SB_A02", "SB_J04", "SB_A08", "SB_B03",
                           "SB_D05", "SB_A06", "SB_A05", "SB_D03", "SB_D07", "SB_D01", "SB_C08", "SB_E01", "SB_E06",
                           "SB_C09", "SB_L01"}
+
+                # Saint | (Agility | Rarefaction Cell) | (Medium & (Explosive Jump | Spearmaster)) | Hard
+                cond_ravine = (rule_helpers.saint | (rule_helpers.is_agile & Has("Rarefaction Cell"))
+                               | rule_helpers.medium & (rule_helpers.can_explosive_jump | rule_helpers.spearmaster)
+                               | rule_helpers.hard)
+
                 ret += [
                     PhysicalRegion("Subterranean", "SB", rooms.difference(ravine.union(filt).union(depths))),
                     PhysicalRegion("Subterranean ravine", "SB^", ravine),
@@ -88,7 +96,7 @@ def _generate() -> list[PhysicalRegion | ConnectionData]:
                     PhysicalRegion("Subterranean Depths", "SB^3", depths),
                     ConnectionData("Filtration System", "Subterranean Depths", "Enter Depths"),
                     ConnectionData("Subterranean", "Subterranean ravine", "Up the ravine",
-                                   rule_helpers.saint)
+                                   cond_ravine)
                 ]
 
 
@@ -97,8 +105,8 @@ def _generate() -> list[PhysicalRegion | ConnectionData]:
                 above = {"GATE_SS_UW[SS]", "SS_D08", "SS_S04", "SS_E08", "SS_D07", "SS_AI"}
 
                 pebbles_cond = (Has("Citizen ID Drone")
-                                | (rule_helpers.medium & rule_helpers.has_perk("Explosive Jump Perk") & rule_helpers.not_spearmaster)
-                                | (rule_helpers.hard & (rule_helpers.not_spearmaster | rule_helpers.has_perk("Explosive Jump Perk"))))
+                                | (rule_helpers.medium & rule_helpers.has_perk(Perks.ExpJump) & rule_helpers.not_spearmaster)
+                                | (rule_helpers.hard & (rule_helpers.not_spearmaster | rule_helpers.has_perk(Perks.ExpJump))))
 
                 ret += [
                     PhysicalRegion("Five Pebbles", "SS", rooms.difference(above)),
@@ -115,7 +123,7 @@ def _generate() -> list[PhysicalRegion | ConnectionData]:
                 filt = {"VS_C10", "VS_C12", "VS_C11", "VS_E02", "VS_B06", "BS_S03", "VS_H01", "GATE_SB_VS[VS]",
                         "VS_S03"}
 
-                sump_cond = Has("Aquatic Perk",
+                sump_cond = Has(Perks.Aquatic.value,
                                 options=[OptionFilter(WhichCampaign, WhichCampaign.option_artificer)],
                                 filtered_resolution=True)
 
