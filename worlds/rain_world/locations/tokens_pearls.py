@@ -38,13 +38,6 @@ class TokenOrPearl(RoomLocation):
         if "Pearl" in self.kind and not options.msc_enabled and options.starting_scug == "Yellow":
             return False
 
-        # HARDCODE: This specific token doesn't appear for Hunter - not sure why.
-        if options.starting_scug == "Red" and self.client_name == "Token-Scavenger-GW":
-            return False
-        # HARDCODE: This token is far underwater and GW doesn't have Bubble Weed.
-        if self.client_name == "Token-RedLizard-GW":
-            self.access_condition = Has("BubbleGrass")
-
         self.region = room_to_region[self.room]
         return super().pre_generate(player, multiworld, options)
 

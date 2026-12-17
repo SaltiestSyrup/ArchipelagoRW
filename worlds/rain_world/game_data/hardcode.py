@@ -29,9 +29,6 @@ def apply_hardcoded_exceptions(data: dict):
             del dlcstate_data["LM"]["LM_E02"]["objects"]["Hazer"]
             del dlcstate_data["SL"]["SL_E02"]["objects"]["Hazer"]
 
-            # This token is ridiculous to get as Spearmaster.
-            dlcstate_data["LM"]["LM_LEGENTRANCE"]["shinies"]["LM"]["filter"].update({"Spear"})
-
         if "Watcher" in dlcstate:
             # This lizard is caged and not easily killed
             del dlcstate_data["WARD"]["WARD_E06"]["spawners"]["normal"]["GreenLizard"]
@@ -43,5 +40,17 @@ hardcoded_room_loc_rules : dict[str, Rule] = {
         rule_helpers.has_perk(Perks.Aquatic) | rule_helpers.medium | rule_helpers.hard,
     "Shoreline - Arena Token - Jellyfish":
         rule_helpers.can_explosive_jump | rule_helpers.is_agile
-        | rule_helpers.medium | rule_helpers.hard
+        | rule_helpers.medium | rule_helpers.hard,
+    "Waterfront Facility - Safari Token":
+        rule_helpers.can_explosive_jump | rule_helpers.hard,
+    "Farm Arrays - Pearl - LF_west":
+        rule_helpers.can_explosive_jump | rule_helpers.is_agile | rule_helpers.saint
+        | rule_helpers.medium | rule_helpers.hard,
+    "Farm Arrays - Arena Token - FlyLure":
+        rule_helpers.can_explosive_jump | rule_helpers.is_agile | rule_helpers.saint
+        | rule_helpers.medium | rule_helpers.hard,
+    "Farm Arrays - Arena Token - SeedCob":
+        rule_helpers.can_explosive_jump | rule_helpers.medium | rule_helpers.hard,
+    "Farm Arrays - Pearl - LF_bottom":
+        rule_helpers.can_explosive_jump | rule_helpers.medium | rule_helpers.hard,
 }

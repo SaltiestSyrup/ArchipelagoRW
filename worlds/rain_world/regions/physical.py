@@ -4,7 +4,7 @@ from ..conditions import rule_helpers
 from ..conditions.rule_helpers import Perks
 from ..game_data.general import region_code_to_name
 from ..game_data import static_data
-from ..options import WhichCampaign, DifficultySubmerged
+from ..options import WhichCampaign, DifficultySubmerged, IsMSCEnabled
 from .classes import ConnectionData, PhysicalRegion
 
 
@@ -155,8 +155,9 @@ def _generate() -> list[PhysicalRegion | ConnectionData]:
                     PhysicalRegion("Eastern Underhang + The Leg", "UW^2", east_underhang_and_leg),
 
                     # Going into Underhang from the west requires a grapple worm.
-                    # In Vanilla Survivor and Monk worldstates, there isn't one in D06 (but there is in CC).
-                    ConnectionData("The Exterior", "Western Underhang", "UW_D06 to UW_C04", Has("TubeWorm")),
+                    # In Vanilla Survivor and Monk worldstates, there isn't one in D06.
+                    ConnectionData("The Exterior", "Western Underhang", "UW_D06 to UW_C04",
+                                   rule_helpers.hard | OptionFilter(IsMSCEnabled, IsMSCEnabled.option_true)),
                     ConnectionData("Western Underhang", "The Exterior", "UW_C04 to UW_D06"),
                     ConnectionData("Western Underhang", "Eastern Underhang + The Leg", "UW_C02 to UW_A05"),
 
@@ -176,7 +177,7 @@ def _generate() -> list[PhysicalRegion | ConnectionData]:
                 remainder = rooms.difference(broken_precipice).difference(above_moon).difference(near_submerged_gate)
 
                 above_moon_cond = (rule_helpers.saint
-                                   | (Has("Rarefaction Cell") & rule_helpers.is_agile & rule_helpers.medium)
+                                   | (rule_helpers.rivulet & Has("Rarefaction Cell") & rule_helpers.medium)
                                    | rule_helpers.hard)
                 submerged_cond = (rule_helpers.submerged_should_populate
                                   & (rule_helpers.is_aquatic
