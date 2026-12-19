@@ -403,6 +403,8 @@ class ChecksSubmerged(Choice):
     Whether Submerged Superstructure has any checks.
     If only aquatic is chosen, checks will only be generated
     if playing Rivulet or the Aquatic perk is in the item pool.
+
+    When playing Rivulet with the Story ending, this option will be automatically enabled.
     """
     display_name = "Include Submerged"
     option_all_slugcats = 2
@@ -1339,7 +1341,7 @@ class RainWorldOptions(PerGameCommonOptions, DeathLinkMixin):
                         f"Do at least one of the following: \n{solution_string}")
 
         if self.which_victory_condition == 1 and self.starting_scug == "Rivulet" and not self.submerged_should_populate:
-            return f"Rivulet's story ending requires checks in Submerged Superstructure to be enabled."
+            self.checks_submerged.value = 1
 
         if self.which_victory_condition == 3:
             if not self.msc_enabled:
