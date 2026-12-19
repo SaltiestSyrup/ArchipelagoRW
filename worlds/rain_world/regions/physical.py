@@ -1,5 +1,5 @@
 from rule_builder.options import OptionFilter
-from rule_builder.rules import Has, True_
+from rule_builder.rules import Has, True_, Filtered, False_
 from ..conditions import rule_helpers
 from ..conditions.rule_helpers import Perks
 from ..game_data.general import region_code_to_name
@@ -104,7 +104,7 @@ def _generate() -> list[PhysicalRegion | ConnectionData]:
                 # Citizen ID Drone needed to guarantee Five Pebbles can't kill you trying to backtrack through the chamber.
                 above = {"GATE_SS_UW[SS]", "SS_D08", "SS_S04", "SS_E08", "SS_D07", "SS_AI"}
 
-                pebbles_cond = (Has("Citizen ID Drone")
+                pebbles_cond = ((Has("Citizen ID Drone") & rule_helpers.metropolis_should_populate)
                                 | (rule_helpers.medium & rule_helpers.has_perk(Perks.ExpJump) & rule_helpers.not_spearmaster)
                                 | (rule_helpers.hard & (rule_helpers.not_spearmaster | rule_helpers.has_perk(Perks.ExpJump))))
 
@@ -179,9 +179,20 @@ def _generate() -> list[PhysicalRegion | ConnectionData]:
                 above_moon_cond = (rule_helpers.saint
                                    | (rule_helpers.rivulet & Has("Rarefaction Cell") & rule_helpers.medium)
                                    | rule_helpers.hard)
+                # Why could I not have made submerged access simpler
                 submerged_cond = (rule_helpers.submerged_should_populate
-                                  & (rule_helpers.is_aquatic
-                                     | OptionFilter(DifficultySubmerged, DifficultySubmerged.option_off)))
+                                  & ((rule_helpers.rivulet
+                                     & Has("Longer Cycles",
+                                           options=[OptionFilter(DifficultySubmerged,
+                                                                 DifficultySubmerged.option_longer_cycles)],
+                                           filtered_resolution=True))
+                                     | (rule_helpers.not_rivulet
+                                        & (rule_helpers.has_perk(Perks.Aquatic)
+                                           | OptionFilter(DifficultySubmerged, DifficultySubmerged.option_off)
+                                           | (Filtered(False_(), options=[rule_helpers.perk_in_pool(Perks.Aquatic)],
+                                                       filtered_resolution=True)
+                                              & OptionFilter(DifficultySubmerged,
+                                                             DifficultySubmerged.option_off, operator="ne"))))))
 
                 ret += [
                     PhysicalRegion("Shoreline", "SL", remainder),

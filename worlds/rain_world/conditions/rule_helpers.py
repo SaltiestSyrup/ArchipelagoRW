@@ -2,7 +2,8 @@ from enum import Enum
 from rule_builder.options import OptionFilter
 from rule_builder.rules import Has, True_, False_, Filtered, Rule
 from worlds.rain_world.options import WhichCampaign, DifficultyGlow, ChecksSubmerged, ExpeditionPerks, \
-    DifficultyPlatforming
+    DifficultyPlatforming, ChecksMetropolis, IsMSCEnabled
+
 
 class Perks(Enum):
     ExpJump = "Explosive Jump Perk"
@@ -19,7 +20,7 @@ def perk_in_pool(perk: Perks) -> OptionFilter:
 
 
 def has_perk(perk: Perks) -> Rule:
-    return Has(perk.value, options=[perk_in_pool(perk)])
+    return Has(perk.value, options=[perk_in_pool(perk), OptionFilter(IsMSCEnabled, IsMSCEnabled.option_true)])
 
 easy = Filtered(True_(), options=[OptionFilter(DifficultyPlatforming, DifficultyPlatforming.option_easy)])
 medium = Filtered(True_(), options=[OptionFilter(DifficultyPlatforming, DifficultyPlatforming.option_medium)])
@@ -47,10 +48,15 @@ not_watcher = Filtered(False_(), options=[OptionFilter(WhichCampaign, WhichCampa
 
 can_explosive_jump = has_perk(Perks.ExpJump) | artificer
 is_agile = has_perk(Perks.Agility) | rivulet
-is_aquatic = Has(Perks.Aquatic.value) | rivulet | (Has("Karma", 10) & saint)
+is_aquatic = has_perk(Perks.Aquatic) | rivulet | (Has("Karma", 10) & saint)
 glow_logic = [OptionFilter(DifficultyGlow, DifficultyGlow.option_true)]
-submerged_should_populate = ((OptionFilter(ChecksSubmerged, 2))
+submerged_should_populate = (OptionFilter(ChecksSubmerged, ChecksSubmerged.option_all_slugcats)
                              | ((False_()
-                                 | OptionFilter(WhichCampaign, WhichCampaign.option_rivulet)
+                                 | rivulet
                                  | perk_in_pool(Perks.Aquatic))
-                                & OptionFilter(ChecksSubmerged, 1)))
+                                & OptionFilter(ChecksSubmerged, ChecksSubmerged.option_only_aquatic)))
+metropolis_should_populate = (OptionFilter(ChecksMetropolis, ChecksMetropolis.option_all_slugcats)
+                              | (True_()
+                                 & OptionFilter(ChecksMetropolis, ChecksMetropolis.option_only_explosive_jump)
+                                 & perk_in_pool(Perks.ExpJump))
+                              | artificer)
