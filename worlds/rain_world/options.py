@@ -1303,6 +1303,14 @@ class RainWorldOptions(PerGameCommonOptions, DeathLinkMixin):
             return (f"{self.which_campaign.scug_name}'s campaign cannot be selected "
                     f"without More Slugcats Expansion enabled.")
 
+        # Disable MSC exclusive options
+        if not self.is_msc_enabled:
+            self.checks_devtokens.value = False
+            self.checks_foodquest.value = False
+
+        if not self.checks_foodquest:
+            self.checks_foodquest_expanded.value = False
+
         if sum(self.get_nontrap_weight_dict().values()) == 0:
             return ("At least one non-trap filler weight must be nonzero."
                     "To disable non-trap filler, set `pct_traps` to 100.")
@@ -1340,8 +1348,14 @@ class RainWorldOptions(PerGameCommonOptions, DeathLinkMixin):
                 return ("Sphere 1 is too small with these settings.  "
                         f"Do at least one of the following: \n{solution_string}")
 
+        # Force submerged checks for Riv story
         if self.which_victory_condition == 1 and self.starting_scug == "Rivulet" and not self.submerged_should_populate:
             self.checks_submerged.value = 1
+
+        # Automatically change story goal to ascension if it's invalid
+        if (not self.msc_enabled and self.which_victory_condition == WhichVictoryCondition.option_story
+                and self.starting_scug != "Hunter"):
+            self.which_victory_condition.value = WhichVictoryCondition.option_ascension
 
         if self.which_victory_condition == 3:
             if not self.msc_enabled:
