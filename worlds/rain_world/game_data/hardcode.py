@@ -53,4 +53,6 @@ hardcoded_room_loc_rules : dict[str, Rule] = {
         rule_helpers.can_explosive_jump | rule_helpers.medium | rule_helpers.hard,
     "Farm Arrays - Pearl - LF_bottom":
         rule_helpers.can_explosive_jump | rule_helpers.medium | rule_helpers.hard,
+    "Shoreline - Pearl - SL_chimney":
+        rule_helpers.can_explosive_jump | rule_helpers.is_aquatic | rule_helpers.medium | rule_helpers.hard
 }

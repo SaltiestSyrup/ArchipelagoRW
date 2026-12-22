@@ -48,7 +48,7 @@ not_watcher = Filtered(False_(), options=[OptionFilter(WhichCampaign, WhichCampa
 
 can_explosive_jump = has_perk(Perks.ExpJump) | artificer
 is_agile = has_perk(Perks.Agility) | rivulet
-is_aquatic = has_perk(Perks.Aquatic) | rivulet | (Has("Karma", 10) & saint)
+is_aquatic = has_perk(Perks.Aquatic) | rivulet | (Has("Karma", 8) & saint)
 glow_logic = [OptionFilter(DifficultyGlow, DifficultyGlow.option_true)]
 submerged_should_populate = (OptionFilter(ChecksSubmerged, ChecksSubmerged.option_all_slugcats)
                              | ((False_()

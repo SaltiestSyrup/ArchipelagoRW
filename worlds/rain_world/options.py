@@ -1354,7 +1354,7 @@ class RainWorldOptions(PerGameCommonOptions, DeathLinkMixin):
 
         # Automatically change story goal to ascension if it's invalid
         if (not self.msc_enabled and self.which_victory_condition == WhichVictoryCondition.option_story
-                and self.starting_scug != "Hunter"):
+                and self.starting_scug not in ["Hunter", "Watcher"]):
             self.which_victory_condition.value = WhichVictoryCondition.option_ascension
 
         if self.which_victory_condition == 3:

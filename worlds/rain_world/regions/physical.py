@@ -228,14 +228,37 @@ def _generate() -> list[PhysicalRegion | ConnectionData]:
                 western = {f"WMPA_{r}" for r in {"A09", "A06", "A04", "A02", "A05", "S01", "A03", "A01", "A07", "A08"}}
                 eastern = rooms.difference(western)
 
+                cond_gap = (Has("Ripple", 8) | ((Has("Ripple", 4) | rule_helpers.has_perk(Perks.Agility))
+                                               & rule_helpers.has_perk(Perks.ExpJump))
+                            | (rule_helpers.medium & (Has("Ripple", 6)
+                                                      | rule_helpers.has_perk(Perks.Agility)
+                                                      | rule_helpers.has_perk(Perks.ExpJump)))
+                            | (rule_helpers.hard & Has("Ripple", 4)))
+
                 ret += [
                     PhysicalRegion("Migration Path", "WMPA", eastern),
                     PhysicalRegion("Western Migration Path", "WMPA^1", western),
                     # Leftwards through the top of WMPA_B01 needs maximum float ability to cross
                     ConnectionData("Migration Path", "Western Migration Path", "WMPA_B01 to WMPA_A08",
-                                   Has("Ripple", 8)),
+                                   cond_gap),
                     # Rightwards is just a drop-down
                     ConnectionData("Western Migration Path", "Migration Path", "WMPA_A08 to WMPA_B01"),
+                ]
+
+            case "WRFA":
+                western = {f"WRFA_{r}" for r in {"A21", "C11", "S08"}}
+                eastern = rooms.difference(western)
+
+                # Jump isn't too hard but easy difficulty requires a bit of help
+                cond_pipe = (Has("Ripple", 4) | rule_helpers.can_explosive_jump | rule_helpers.is_agile
+                             | rule_helpers.medium | rule_helpers.hard)
+
+                ret += [
+                    PhysicalRegion("Coral Caves", "WRFA", eastern),
+                    PhysicalRegion("Past Coral Caves pipe", "WRFA^1", western),
+                    ConnectionData("Coral Caves", "Past Coral Caves pipe", "WRFA_E04 to WRFA_C11",
+                                   cond_pipe),
+                    ConnectionData("Past Coral Caves pipe", "Coral Caves", "WRFA_C11 to WRFA_E04")
                 ]
 
             # Yes I know it's kinda cursed
