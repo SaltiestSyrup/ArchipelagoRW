@@ -74,7 +74,8 @@ class WhichCampaign(Choice):
 
 
 class WhichVictoryCondition(Choice):
-    """What the victory condition should be.
+    """
+    What the victory condition should be.
     **Ascension** is the default, and **Story** is the slugcat specific ending.
     **Echoes** requires meeting enough Echoes to satisfy the Pilgrim passage.
     **Food Quest** requires eating every edible food in order to fill out the tracker.
@@ -153,7 +154,8 @@ class DebugOutput(Toggle):
 #################################################################
 # GENERAL SETTINGS
 class RandomStartingRegion(Choice):
-    """Whether the starting region should be randomized.
+    """
+    Whether the starting region should be randomized.
 
     **Default Start**: Do not randomize the starting region.
 
@@ -171,7 +173,8 @@ class RandomStartingRegion(Choice):
 
 
 class PossibleStartingRegions(OptionCounter):
-    """Select which regions will be allowed as possible starting locations.
+    """
+    Select which regions will be allowed as possible starting locations.
     Only used when "Randomize Starting Region" option is set to "Weighted Choice".
     The value on each region influences how likely it is to be selected.
     Regions not in the list or with a value less than 1 are not selected.
@@ -228,10 +231,12 @@ class PossibleStartingRegions(OptionCounter):
 
 
 class PassagePriority(Range):
-    """Number of Passages that are randomly marked as priority checks,
+    """
+    Number of Passages that are randomly marked as priority checks,
     increasing the chance that they will contain progression items.
     These are in addition to any manually-prioritized Passages,
-    and will not override any manually-excluded Passages."""
+    and will not override any manually-excluded Passages.
+    """
     display_name = "Priority Passages"
     range_start = 0
     range_end = 14
@@ -239,8 +244,10 @@ class PassagePriority(Range):
 
 
 class ExtraKarmaCapIncreases(Range):
-    """Number of extra karma cap increases in the pool beyond the minimum required for ascension.
-    For Watcher, this option will also apply to Ripple."""
+    """
+    Number of extra karma cap increases in the pool beyond the minimum required for ascension.
+    For Watcher, this option will also apply to Ripple.
+    """
     display_name = "Extra karma cap increases"
     range_start = 0
     range_end = 30
@@ -248,7 +255,8 @@ class ExtraKarmaCapIncreases(Range):
 
 
 class PassageProgressWithoutSurvivor(Choice):
-    """How The Survivor affects earning other passages.
+    """
+    How The Survivor affects earning other passages.
 
     **None**: No other passages can be earned before The Survivor.
 
@@ -269,7 +277,8 @@ class PassageProgressWithoutSurvivor(Choice):
 
 
 class LogicRottedGeneration(Choice):
-    """Controls the generation of Crumbling Fringes, Corrupted Factories, Decaying Tunnels, and Infested Wastes.
+    """
+    Controls the generation of Crumbling Fringes, Corrupted Factories, Decaying Tunnels, and Infested Wastes.
 
     **None**: There will be no checks in rotted vanilla regions, and bad warping will not be required to reach Outer Rim.
 
@@ -287,8 +296,10 @@ class LogicRottedGeneration(Choice):
 
 
 class LogicMinRippleTarget(Range):
-    """The lowest that your *minimum* Ripple can be before Ripplespace is logically accessible.
-    The default, 5, matches the actual game behavior."""
+    """
+    The lowest that your *minimum* Ripple can be before Ripplespace is logically accessible.
+    The default, 5, matches the actual game behavior.
+    """
     display_name = "Min Ripple target"
     range_start = 5
     range_end = 9
@@ -296,8 +307,10 @@ class LogicMinRippleTarget(Range):
 
 
 class RottedRegionTarget(Range):
-    """The number of regions that must be rotted for the Rot ending.
-    The default, 21, matches the unaltered game behavior."""
+    """
+    The number of regions that must be rotted for the Rot ending.
+    The default, 21, matches the unaltered game behavior.
+    """
     display_name = "Rotted region target"
     range_start = 2
     range_end = 21
@@ -305,9 +318,11 @@ class RottedRegionTarget(Range):
 
 
 class RandomizeWeaverAbility(Choice):
-    """Adds 4 progressive Weaver ability items to the item pool instead of gaining the ability naturally through Weaver encounters.
+    """
+    Adds 4 progressive Weaver ability items to the item pool instead of gaining the ability naturally through Weaver encounters.
     For related ending only, the endings in question are Weaver or True Ending.
-    The Weaver cannot be randomized if the Prince ending is chosen."""
+    The Weaver ability cannot be randomized if the Prince ending is chosen.
+    """
     display_name = "Randomize Weaver ability"
     option_false = 0
     option_related_ending_only = 1
@@ -371,10 +386,12 @@ class ChecksFoodQuest(Choice):
 
 
 class ChecksFoodQuestExpanded(Toggle):
-    """Whether the food quest should be expanded to include most creatures.
+    """
+    Whether the food quest should be expanded to include most creatures.
     Specific food quest checks may be disabled by excluding the locations,
     and some slugcats will not be required to kill and eat extreme threats if that setting is enabled.
-    Requires MSC."""
+    Requires MSC.
+    """
     display_name = "Expanded Food Quest"
     default = False
 
@@ -403,6 +420,8 @@ class ChecksSubmerged(Choice):
     Whether Submerged Superstructure has any checks.
     If only aquatic is chosen, checks will only be generated
     if playing Rivulet or the Aquatic perk is in the item pool.
+
+    When playing Rivulet with the Story ending, this option will be automatically enabled.
     """
     display_name = "Include Submerged"
     option_all_slugcats = 2
@@ -440,9 +459,11 @@ class ChecksKarmaFlowers(Toggle):
 
 
 class ChecksSpreadRot(Choice):
-    """Whether spreading the Rot to new regions are checks.
-    This option will be force-disabled if "Randomize Weaver Ability" is set to true, or Weaver / True Ending is chosen.
-    For related ending only, the ending in question is the Prince ending."""
+    """
+    Whether spreading the Rot to new regions are checks.
+    If the Weaver ability is obtained, the remaining rot locations will be sent automatically.
+    For related ending only, the ending in question is the Prince ending.
+    """
     display_name = "Rot spread checks"
     option_false = 0
     option_related_ending_only = 1
@@ -455,9 +476,11 @@ class ChecksSpreadRot(Choice):
 
 
 class ChecksWeaverEncounters(Choice):
-    """Whether each of the 4 Weaver encounters are checks.
+    """
+    Whether each of the 4 Weaver encounters are checks.
     This is separate from whether the ability itself is randomized.
-    For related ending only, the endings in question are Weaver or True Ending."""
+    For related ending only, the endings in question are Weaver or True Ending.
+    """
     display_name = "Weaver encounter checks"
     option_false = 0
     option_related_ending_only = 1
@@ -470,9 +493,35 @@ class ChecksWeaverEncounters(Choice):
 
 #################################################################
 # DIFFICULTY SETTINGS
+class DifficultyPlatforming(Choice):
+    """
+    Determines the items you are expected to acquire before some more difficult checks / areas enter logic.
+    For example, some jumps that require more advanced movement tech than the current difficulty allows
+    will need something extra such as the Explosive Jump Perk before they enter logic. If the items needed to
+    grant logical access to a check are not in the item pool, the check will not be generated at all.
+
+    **Easy**: Good for players still new to the game. You aren't expected to use any tricks that you might not have learned in a first playthrough,
+        nor are you expected to bring a far away creature or item to help.
+
+    **Medium**: Some basic movement tech such as down spears, roll pounces, throw boosting, or Squidcada starve-flight may be needed.
+        You are also expected to utilize creatures and items that can be found in the same region as the relevant area.
+
+    **Hard**: With only a few exceptions, if the jump is possible, it is in logic.
+        You are expected to utilize any creatures that you can reach from nearby regions.
+    """
+    display_name = "Platforming difficulty"
+    option_easy = 0
+    option_medium = 1
+    option_hard = 2
+
+    default = 1
+
+
 class DifficultyHunter(Range):
-    """The number of different types of meats that must be available before The Hunter can be logically required.
-    Higher numbers are easier."""
+    """
+    The number of different types of meats that must be available before The Hunter can be logically required.
+    Higher numbers are easier.
+    """
     display_name = "The Hunter difficulty"
     range_start = 1
     range_end = 4
@@ -480,8 +529,10 @@ class DifficultyHunter(Range):
 
 
 class DifficultyMonk(Range):
-    """The number of different types of non-meats that must be available before The Monk can be logically required.
-    Higher numbers are easier."""
+    """
+    The number of different types of non-meats that must be available before The Monk can be logically required.
+    Higher numbers are easier.
+    """
     display_name = "The Monk difficulty"
     range_start = 1
     range_end = 4
@@ -489,8 +540,10 @@ class DifficultyMonk(Range):
 
 
 class DifficultyOutlaw(Range):
-    """The number of different types of creatures that must be available before The Outlaw can be logically required.
-    Higher numbers are easier."""
+    """
+    The number of different types of creatures that must be available before The Outlaw can be logically required.
+    Higher numbers are easier.
+    """
     display_name = "The Outlaw difficulty"
     range_start = 1
     range_end = 8
@@ -498,8 +551,10 @@ class DifficultyOutlaw(Range):
 
 
 class DifficultyNomad(Range):
-    """The number of regions that must be accessible before The Nomad can be logically required.
-    Higher numbers are easier."""
+    """
+    The number of regions that must be accessible before The Nomad can be logically required.
+    Higher numbers are easier.
+    """
     display_name = "The Nomad difficulty"
     range_start = 3
     range_end = 8
@@ -507,36 +562,41 @@ class DifficultyNomad(Range):
 
 
 class DifficultyChieftain(Toggle):
-    """Whether a Scavenger toll must be accessible before The Chieftain can be logically required.
-    If disabled, Chieftain becomes accessible whenever any Scavengers are accessible."""
+    """
+    Whether a Scavenger toll must be accessible before The Chieftain can be logically required.
+    If disabled, Chieftain becomes accessible whenever any Scavengers are accessible.
+    """
     display_name = "The Chieftain requires toll"
     default = True
 
 
 class DifficultyGlow(Toggle):
-    """Whether the neuron glow is logically required for Shaded Citadel,
-    parts of lower Pipeyard, and Filtration System."""
+    """Whether the neuron glow is logically required for Shaded Citadel, parts of lower Pipeyard, and Filtration System."""
     display_name = "Glow required for dark places"
     default = True
 
 
 class DifficultyExtremeThreats(Toggle):
-    """Whether eliminating an extreme threat could be required (such as for a food quest check).
+    """
+    Whether eliminating an extreme threat could be required (such as for a food quest check).
     This includes Daddy Long Legs (and variants), Red Lizards, King Vultures, Miros Vultures,
-    Miros Birds, Aquapedes, and Red Centipedes."""
+    Miros Birds, Aquapedes, and Red Centipedes.
+    """
     display_name = "Extreme threats"
     default = 0
 
 
 class DifficultySubmerged(Choice):
-    """Changes the logical requirement for entering Submerged Superstructure.
+    """
+    Changes the logical requirement for entering Submerged Superstructure.
 
     If off, Submerged has no additional requirement to enter.
 
     If set to aquatic, access to Submerged will expect you to have longer breath time from the Aquatic perk
     or to be playing as Rivulet. If the Aquatic perk is not in the item pool, this acts the same as "off".
 
-    If set to longer cycles, Rivulet will not be expected to enter Submerged until the Longer Cycles item is obtained."""
+    If set to longer cycles, Rivulet will not be expected to enter Submerged until the Longer Cycles item is obtained.
+    """
     display_name = "Late Submerged"
     option_longer_cycles = 2
     option_aquatic = 1
@@ -550,7 +610,8 @@ class DifficultySubmerged(Choice):
 
 
 class DifficultyEchoLowKarma(Choice):
-    """How echo appearances work below 5 max karma.
+    """
+    How echo appearances work below 5 max karma.
     Does not affect the echoes in Subterranean and The Exterior, which can always be visited.
 
     **Unaltered**: Vanilla behavior.  Artificer needs a karma flower and other slugcats do not.
@@ -561,7 +622,8 @@ class DifficultyEchoLowKarma(Choice):
     if karma flower reinforcement is active and current karma equals max karma.
     This is the normal behavior for Artificer.
 
-    **Without Karma Flower**: Echoes may appear if current karma equals max karma."""
+    **Without Karma Flower**: Echoes may appear if current karma equals max karma.
+    """
     display_name = "Low-karma echo appearance"
     option_never = 0
     option_with_karma_flower = 1
@@ -573,7 +635,8 @@ class DifficultyEchoLowKarma(Choice):
 #################################################################
 # UPGRADE SETTINGS
 class RandomizePassageTokens(Toggle):
-    """When enabled, passage tokens will be found as items instead of awarded by completing passages.
+    """
+    When enabled, passage tokens will be found as items instead of awarded by completing passages.
 
     When playing as Watcher, you will need the mod "Watcher Region Art" enabled in order to use passage tokens in-game.
     It can be found on the Steam workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3660768308
@@ -583,8 +646,10 @@ class RandomizePassageTokens(Toggle):
 
 
 class UpgradesSpearDamage(Range):
-    """Add an amount of items to the pool that permanently increase the damage of thrown spears.
-    Each progressive upgrade adds 10% damage on top of the slugcat's base damage."""
+    """
+    Add an amount of items to the pool that permanently increase the damage of thrown spears.
+    Each progressive upgrade adds 10% damage on top of the slugcat's base damage.
+    """
     display_name = "Spear damage increases"
     range_start = 0
     range_end = 10
@@ -592,13 +657,15 @@ class UpgradesSpearDamage(Range):
 
 
 class ExpeditionPerks(OptionSet):
-    """Choose which Expedition perks will be added to the item pool.
+    """
+    Choose which Expedition perks will be added to the item pool.
     If an ability in this list is given to a slugcat that innately has it, there is no effect.
     Explosive Jump, Aquatic, and Agility may be used in logic if they are present in the item pool.
     Requires MSC.
 
     Valid Perks: Back Spear Perk, Dual Wielding Perk, Blast Resistance Perk, Explosive Parry Perk,
-    Explosive Jump Perk, Crafting Perk, Aquatic Perk, Agility Perk"""
+    Explosive Jump Perk, Crafting Perk, Aquatic Perk, Agility Perk
+    """
     display_name = "Expedition Perks"
     valid_keys = ["Back Spear Perk", "Dual Wielding Perk", "Blast Resistance Perk", "Explosive Parry Perk",
                   "Explosive Jump Perk", "Crafting Perk", "Aquatic Perk", "Agility Perk"]
@@ -606,12 +673,14 @@ class ExpeditionPerks(OptionSet):
 
 
 class ArtificerScavengerKarmaItems(Toggle):
-    """Whether 5 Scavenger Karma items will be added to the item pool when playing as Artificer.
+    """
+    Whether 5 Scavenger Karma items will be added to the item pool when playing as Artificer.
 
     When enabled, holding scavenger corpses will always give karma equal to the amount of Scavenger Karma items you have.
     In logic, Scavenger Karma is equivalent to normal Karma when determining if you can pass through gates or ascend.
 
-    When disabled, logic will pretend that no extra karma can be obtained from scavenger corpses."""
+    When disabled, logic will pretend that no extra karma can be obtained from scavenger corpses.
+    """
     display_name = "Scavenger Karma (Artificer)"
     default = True
 
@@ -638,9 +707,11 @@ class ReducedFoodFiller(Toggle):
 
 
 class FillerJitter(Range):
-    """Each non-zero filler weight receives a random number, up to this jitter value, added to it.
+    """
+    Each non-zero filler weight receives a random number, up to this jitter value, added to it.
     The lower the setting, the less likely it is that items with small weights appear in the pool at all.
-    The higher the setting, the lower the influence of the item weights altogether."""
+    The higher the setting, the lower the influence of the item weights altogether.
+    """
     display_name = "Filler weight jitter"
     range_start = 0
     range_end = 100
@@ -886,88 +957,108 @@ class WtFireSpriteLarva(WtGeneric):
 #################################################################
 # TRAP SETTINGS
 class WtTrapStun(WtGeneric):
-    """The relative weight of stun traps in the trap filler item pool.
-    Stun traps will briefly stun the slugcat, as if they were hit with a rock."""
+    """
+    The relative weight of stun traps in the trap filler item pool.
+    Stun traps will briefly stun the slugcat, as if they were hit with a rock.
+    """
     display_name = "Stun Trap"
     item_name = "Stun Trap"
     default = 60
 
 
 class WtTrapZoomies(WtGeneric):
-    """The relative weight of zoomies traps in the trap filler item pool.
+    """
+    The relative weight of zoomies traps in the trap filler item pool.
     Zoomies traps will make the slugcat update at double speed for a short time.
-    This will increase movement speed, but make platforming more difficult."""
+    This will increase movement speed, but make platforming more difficult.
+    """
     display_name = "Zoomies Trap"
     item_name = "Zoomies Trap"
     default = 50
 
 
 class WtTrapTimer(WtGeneric):
-    """The relative weight of timer traps in the trap filler item pool.
-    Timer traps will reduce the remaining time left in the current cycle."""
+    """
+    The relative weight of timer traps in the trap filler item pool.
+    Timer traps will reduce the remaining time left in the current cycle.
+    """
     display_name = "Timer Trap"
     item_name = "Timer Trap"
     default = 50
 
 
 class WtTrapRedLizard(WtGeneric):
-    """The relative weight of red lizard traps in the trap filler item pool.
+    """
+    The relative weight of red lizard traps in the trap filler item pool.
     Red lizard traps will spawn a red lizard in an adjacent room.
-    It will also know the slugcat's position for a short time."""
+    It will also know the slugcat's position for a short time.
+    """
     display_name = "Red Lizard Trap"
     item_name = "Red Lizard Trap"
     default = 30
 
 
 class WtTrapRedCentipede(WtGeneric):
-    """The relative weight of red centipede traps in the trap filler item pool.
+    """
+    The relative weight of red centipede traps in the trap filler item pool.
     Red centipede traps will spawn a red centipede in an adjacent room.
-    It will also know the slugcat's position for a short time."""
+    It will also know the slugcat's position for a short time.
+    """
     display_name = "Red Centipede Trap"
     item_name = "Red Centipede Trap"
     default = 30
 
 
 class WtTrapSpitterSpider(WtGeneric):
-    """The relative weight of spitter spider traps in the trap filler item pool.
+    """
+    The relative weight of spitter spider traps in the trap filler item pool.
     Spitter spider traps will spawn multiple spitter spiders in an adjacent room(s).
-    They will also know the slugcat's position for a short time."""
+    They will also know the slugcat's position for a short time.
+    """
     display_name = "Spitter Spider Trap"
     item_name = "Spitter Spider Trap"
     default = 30
 
 
 class WtTrapBrotherLongLegs(WtGeneric):
-    """The relative weight of brother long legs traps in the trap filler item pool.
+    """
+    The relative weight of brother long legs traps in the trap filler item pool.
     Brother long legs traps will spawn multiple BLLs in an adjacent room(s).
-    They will also know the slugcat's position for a short time."""
+    They will also know the slugcat's position for a short time.
+    """
     display_name = "Brother Long Legs Trap"
     item_name = "Brother Long Legs Trap"
     default = 30
 
 
 class WtTrapDaddyLongLegs(WtGeneric):
-    """The relative weight of daddy long legs traps in the trap filler item pool.
+    """
+    The relative weight of daddy long legs traps in the trap filler item pool.
     Daddy long legs traps will spawn a Daddy long legs in an adjacent room.
-    It will also know the slugcat's position for a short time."""
+    It will also know the slugcat's position for a short time.
+    """
     display_name = "Daddy Long Legs Trap"
     item_name = "Daddy Long Legs Trap"
     default = 10
 
 
 class WtTrapRain(WtGeneric):
-    """The relative weight of rain traps in the trap filler item pool.
+    """
+    The relative weight of rain traps in the trap filler item pool.
     Rain traps will activate strong pre-cycle rain for a short time.
-    If MSC is not enabled, this effect will only be visual."""
+    If MSC is not enabled, this effect will only be visual.
+    """
     display_name = "Rain Trap"
     item_name = "Rain Trap"
     default = 50
 
 
 class WtTrapGravity(WtGeneric):
-    """The relative *weight* of gravity traps in the trap filler item pool.
+    """
+    The relative *weight* of gravity traps in the trap filler item pool.
     Gravity traps will disable gravity for a short time.
-    This has no effect in rooms with gravity effects already present (For example, in Five Pebbles)."""
+    This has no effect in rooms with gravity effects already present (For example, in Five Pebbles).
+    """
     display_name = "Gravity Trap"
     item_name = "Gravity Trap"
     default = 10
@@ -990,32 +1081,40 @@ class WtTrapKillSquad(WtGeneric):
 
 
 class WtTrapAlarm(WtGeneric):
-    """The relative weight of alarm traps in the trap filler item pool.
-    Alarm traps will alert every creature in the region to the slugcats position for some time."""
+    """
+    The relative weight of alarm traps in the trap filler item pool.
+    Alarm traps will alert every creature in the region to the slugcats position for some time.
+    """
     display_name = "Alarm Trap"
     item_name = "Alarm Trap"
     default = 30
 
 class WtTrapResponsibility(WtGeneric):
-    """The relative weight of responsibility traps in the trap filler item pool.
+    """
+    The relative weight of responsibility traps in the trap filler item pool.
     Responsibility traps will spawn a slugpup in an adjacent room.
-    It will also know the slugcat's position for a short time."""
+    It will also know the slugcat's position for a short time.
+    """
     display_name = "Responsibility Trap"
     item_name = "Responsibility Trap"
     default = 30
 
 class WtTrapRippleSpawn(WtGeneric):
-    """The relative weight of ripple spawn traps in the trap filler item pool.
+    """
+    The relative weight of ripple spawn traps in the trap filler item pool.
     Ripple spawn traps will spawn a large amount of Ripple amoeba in the current room that chase the slugcat.
-    Before the Glow is obtained these will be invisible, making them much more dangerous."""
+    Before the Glow is obtained these will be invisible, making them much more dangerous.
+    """
     display_name = "Ripple Spawn Trap"
     item_name = "Ripple Spawn Trap"
     default = 0
 
 class WtTrapBlizzardLizard(WtGeneric):
-    """The relative weight of blizzard lizard traps in the trap filler item pool.
+    """
+    The relative weight of blizzard lizard traps in the trap filler item pool.
     Blizzard Lizard traps will spawn a blizzard lizard in an adjacent room.
-    It will also know the slugcat's position for a short time."""
+    It will also know the slugcat's position for a short time.
+    """
     display_name = "Blizzard Lizard Trap"
     item_name = "Blizzard Lizard Trap"
     default = 10
@@ -1047,6 +1146,7 @@ class RainWorldOptions(PerGameCommonOptions, DeathLinkMixin):
 
     #################################################################
     # DIFFICULTY SETTINGS
+    difficulty_platforming: DifficultyPlatforming
     difficulty_monk: DifficultyMonk
     difficulty_hunter: DifficultyHunter
     difficulty_outlaw: DifficultyOutlaw
@@ -1058,8 +1158,9 @@ class RainWorldOptions(PerGameCommonOptions, DeathLinkMixin):
     difficulty_echo_low_karma: DifficultyEchoLowKarma
 
     group_difficulty = [
-        ProgressionBalancing, Accessibility, DifficultyMonk, DifficultyHunter, DifficultyOutlaw, DifficultyNomad,
-        DifficultyChieftain, DifficultyGlow, DifficultyExtremeThreats, DifficultySubmerged, DifficultyEchoLowKarma,
+        ProgressionBalancing, Accessibility, DifficultyPlatforming, DifficultyMonk, DifficultyHunter, DifficultyOutlaw,
+        DifficultyNomad, DifficultyChieftain, DifficultyGlow, DifficultyExtremeThreats, DifficultySubmerged,
+        DifficultyEchoLowKarma,
     ]
 
     #################################################################
@@ -1275,6 +1376,14 @@ class RainWorldOptions(PerGameCommonOptions, DeathLinkMixin):
             return (f"{self.which_campaign.scug_name}'s campaign cannot be selected "
                     f"without More Slugcats Expansion enabled.")
 
+        # Disable MSC exclusive options
+        if not self.is_msc_enabled:
+            self.checks_devtokens.value = False
+            self.checks_foodquest.value = False
+
+        if not self.checks_foodquest:
+            self.checks_foodquest_expanded.value = False
+
         if sum(self.get_nontrap_weight_dict().values()) == 0:
             return ("At least one non-trap filler weight must be nonzero."
                     "To disable non-trap filler, set `pct_traps` to 100.")
@@ -1312,8 +1421,19 @@ class RainWorldOptions(PerGameCommonOptions, DeathLinkMixin):
                 return ("Sphere 1 is too small with these settings.  "
                         f"Do at least one of the following: \n{solution_string}")
 
+        # Force submerged checks for Riv story
         if self.which_victory_condition == 1 and self.starting_scug == "Rivulet" and not self.submerged_should_populate:
-            return f"Rivulet's story ending requires checks in Submerged Superstructure to be enabled."
+            self.checks_submerged.value = 1
+
+        # Automatically change story goal to ascension if it's invalid
+        if (not self.msc_enabled and self.which_victory_condition == WhichVictoryCondition.option_story
+                and self.starting_scug not in ["Hunter", "Watcher"]):
+            self.which_victory_condition.value = WhichVictoryCondition.option_ascension
+
+        # Force disable Weaver ability randomization when using Prince ending
+        if self.starting_scug == "Watcher":
+            if self.which_victory_condition == WhichVictoryCondition.alias_prince:
+                self.randomize_weaver.value = 0
 
         if self.which_victory_condition == 3:
             if not self.msc_enabled:
@@ -1399,28 +1519,27 @@ class RainWorldOptions(PerGameCommonOptions, DeathLinkMixin):
     @property
     def should_have_rot_spread_checks(self):
         """Whether spread rot checks are included, considering chosen victory condition."""
-        return (self.starting_scug == "Watcher" and not self.will_be_weaving and
-                (self.checks_spread_rot + (self.which_victory_condition == "story")) > 1)
+        return (self.starting_scug == "Watcher"
+                and (self.checks_spread_rot + (self.which_victory_condition == "story")) > 1)
 
     @property
     def should_have_weaver_checks(self):
         """Whether weaver encounter checks are included, considering chosen victory condition."""
-        return (self.starting_scug == "Watcher" and self.will_be_weaving and
-                (self.checks_weaver_encounters + (self.which_victory_condition == "echoes")) > 1)
+        return (self.starting_scug == "Watcher"
+                and (self.checks_weaver_encounters + (self.which_victory_condition == "echoes")) > 1)
 
     @property
     def will_be_weaving(self):
         """Whether the player will end up sealing portals during this run
         (Watcher with Weaver or True Ending goal or randomized Weaver ability)"""
-        return self.starting_scug == "Watcher" and (self.which_victory_condition == 2 or self.which_victory_condition == 4
-                                                    or self.weaver_randomized)
+        return (self.starting_scug == "Watcher"
+                and (self.which_victory_condition == 2 or self.which_victory_condition == 4 or self.weaver_randomized))
 
     @property
     def weaver_randomized(self):
         """Whether Weaver ability is randomized, considering chosen victory condition."""
         return (self.starting_scug == "Watcher"
-                and (self.randomize_weaver + (self.which_victory_condition == 2 or self.which_victory_condition == 4) > 1)
-                and self.which_victory_condition != 1)
+                and (self.randomize_weaver + (self.which_victory_condition == 2 or self.which_victory_condition == 4) > 1))
 
 
 option_groups = [

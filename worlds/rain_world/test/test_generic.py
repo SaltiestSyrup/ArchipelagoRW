@@ -142,10 +142,6 @@ class TestArtificer(RainWorldTestBase):
             }
         )
 
-    def test_check_generation(self):
-        locs = [loc.name for loc in self.multiworld.get_locations(self.player)]
-        self.assertNotIn("Garbage Wastes - Arena Token - BrotherLongLegs", locs)
-
     def test_connections(self):
         connections = [con.name for con in self.multiworld.get_entrances(self.player)]
         self.assertIn("Westward from SU_A22 to SU_A43", connections)

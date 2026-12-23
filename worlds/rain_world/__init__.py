@@ -242,6 +242,10 @@ class RainWorldWorld(World):
         remaining_slots = self.location_count - added_items
         trap_fraction = self.options.pct_traps / 100
 
+        if remaining_slots < 0:
+            raise OptionError(f"Invalid YAML for {self.player_name}: "
+                              f"Not enough location settings enabled to match the number of required items.")
+
         nontrap_weights = normalize(self.jitter(self.options.get_nontrap_weight_dict()))
         trap_weights = normalize(self.jitter(self.options.get_trap_weight_dict()))
 
