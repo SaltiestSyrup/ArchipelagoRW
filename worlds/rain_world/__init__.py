@@ -51,14 +51,16 @@ class RainWorldWorld(World):
     item_name_groups = items.item_hints
     location_name_groups = locations.classes.location_hints
 
-    location_count = 0
-    starting_room = 'SU_C04'
-    start_is_default = True
-    start_is_connected = False
-    foodquest_accessibility_flag = 0
-    selected_sparse_gates = set() # Populated in generate_regions only if Sparse Gates is enabled.
-
     ut_can_gen_without_yaml = True
+
+    def __init__(self, multiworld, player):
+        super().__init__(multiworld, player)
+        self.location_count = 0
+        self.starting_room = 'SU_C04'
+        self.start_is_default = True
+        self.start_is_connected = False
+        self.foodquest_accessibility_flag = 0
+        self.selected_sparse_gates = set[str]() # Populated in generate_regions only if Sparse Gates is enabled.
 
     def generate_early(self) -> None:
         # This is the earliest that the options are available.  Player YAML failures should be tripped here.
@@ -131,7 +133,7 @@ class RainWorldWorld(World):
             if self.options.sparse_gates:
                 for r in new_regions:
                     con = [g for g in new_connections
-                         if g.connected_region == r]
+                           if g.connected_region == r]
                     if not any([c for c in con if (c.name not in entrance_name_to_gate)]):
                         self.selected_sparse_gates.add(
                             entrance_name_to_gate[self.random.choice(con).name])
