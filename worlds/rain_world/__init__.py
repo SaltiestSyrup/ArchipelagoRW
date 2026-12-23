@@ -313,9 +313,13 @@ class RainWorldWorld(World):
         # ...which food quest checks are accessible.
         d["checks_foodquest_accessibility"] = (
             self.foodquest_accessibility_flag if self.options.checks_foodquest_expanded else 0)
-        # ...the actual status of these regions
+        # ...the actual status of these regions.
         d["submerged_populated"] = int(self.options.submerged_should_populate)
         d["metropolis_populated"] = int(self.options.metropolis_should_populate)
+
+        # ...which gates were generated if sparse gates is enabled.
+        d["selected_sparse_gates"] = [self.item_name_to_id[g] for g in self.selected_sparse_gates
+                                      if g in self.item_name_to_id.keys()]
 
         d["which_campaign"] = self.options.starting_scug
         d["apworld_version"] = self.world_version.as_simple_string()
