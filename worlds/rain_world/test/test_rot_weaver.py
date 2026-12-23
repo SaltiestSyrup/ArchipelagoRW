@@ -100,7 +100,7 @@ class TestWeaverEndingRotChecksWeaverOn(RotWeaverTestBase):
     }
 
     def test_logic(self):
-        self.assertNoRotChecks()
+        self.assertRotChecks()
         self.assertWeaverItems()
         self.assertWeaverChecks()
 
@@ -116,7 +116,7 @@ class TestWeaverEndingRotChecksWeaverOff(RotWeaverTestBase):
     }
 
     def test_logic(self):
-        self.assertNoRotChecks()
+        self.assertRotChecks()
         self.assertNoWeaverItems()
         self.assertWeaverChecks()
 
@@ -164,7 +164,7 @@ class TestTopEndingRotChecksWeaverOn(RotWeaverTestBase):
     }
 
     def test_logic(self):
-        self.assertNoRotChecks()
+        self.assertRotChecks()
         self.assertWeaverItems()
         self.assertNoWeaverChecks()
 

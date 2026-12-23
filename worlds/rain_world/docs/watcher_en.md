@@ -123,7 +123,6 @@ Spreading the Rot to each possible region can be checks.
 Each check is earned upon hibernation if a new region has been infected.
 
 By default (see `checks_spread_rot`), these checks are only generated for the `prince` victory condition.
-These checks are never present if the chosen victory condition involves the Weaver, or the Weaver ability was randomized.
 
 ### Weaver
 Each of the 4 encounters with the Weaver can be checks.
@@ -162,8 +161,7 @@ Some yaml settings are no longer applicable when playing as Watcher.
 When disabled, the mechanics for obtaining the Weaver ability function as normal, requiring encountering the Weaver 4 times.
 When enabled, 4 Progressive Weaver items are added to the item pool, and Weaver encounters do not progress towards the ability.
 
-If the `prince` victory condition was chosen, this option will be automatically disabled. 
-Otherwise, this option will automatically disable `checks_spread_rot`.
+If the `prince` victory condition was chosen, this option will be automatically disabled.
 
 The implications of randomizing the Weaver is something to be aware of. With this option, you will no longer have control of when you obtain the ability.
 Once all 4 items are obtained you will start to seal warps behind you, and after all accessible warps are sealed the only method of travel between regions will be random dynamic warps.
