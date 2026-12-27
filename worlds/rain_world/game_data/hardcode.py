@@ -37,7 +37,8 @@ hardcoded_room_loc_rules : dict[str, Rule] = {
     "Garbage Wastes - Arena Token - Brother Long Legs":
         rule_helpers.has_perk(Perks.Aquatic) | rule_helpers.not_artificer | rule_helpers.medium | rule_helpers.hard,
     "Garbage Wastes - Arena Token - Red Lizard":
-        rule_helpers.has_perk(Perks.Aquatic) | rule_helpers.medium | rule_helpers.hard,
+        rule_helpers.has_perk(Perks.Aquatic) | rule_helpers.medium | rule_helpers.hard
+        | rule_helpers.artificer | rule_helpers.spearmaster,
     "Shoreline - Arena Token - Jellyfish":
         rule_helpers.can_explosive_jump | rule_helpers.is_agile
         | rule_helpers.medium | rule_helpers.hard,
