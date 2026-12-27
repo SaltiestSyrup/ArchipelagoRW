@@ -73,7 +73,7 @@ pips: list[FoodQuestPip] = [
     FoodQuestPip(0b0_101_011_100, ["Salamander", "EelLizard"]),
     FoodQuestPip(0b0_101_011_100, "Snail"),
     FoodQuestPip(0b1_101_111_111, ["Hazer", "DeadHazer"]),
-    FoodQuestPip(0b0_101_011_100, "EggBug"),
+    FoodQuestPip(0b1_101_111_111, "EggBug"),
     FoodQuestPip(0b1_110_111_111, "LillyPuck"),
     FoodQuestPip(0b0_101_011_100, "YellowLizard"),
     FoodQuestPip(0b0_101_011_100, "TubeWorm"),
