@@ -90,28 +90,30 @@ Configure Rain World and your mods by doing the following:
 4. Restart Rain World.
 5. Go to the Remix menu and verify that the mod has loaded correctly
 by clicking on the `Randomizer (+ Archipelago)` to open its Remix interface.
-You should see an `Archipelago` tab in this interface.
 
 For recommended Rain World Remix settings, see [the Remix subpage](/tutorial/Rain%20World/remix/en).
 
 ## 6. Join an Archipelago room
 
 Once the Archipelago room is open,
-connect to it by opening the `Archipelago` tab in the Randomizer's Remix menu.
-Enter the host name, port number, room password (if there is one),
-and player name (which must exactly match the name specified in your player YAML settings),
-then click Connect.
-The Remix menu should print a message indicating a successful connection
-and including key pieces of information from your player YAML settings.
+- Click the "RANDOMIZER" button on the main menu, and select "New Game".
+- Enter the host name, port number, room password (if there is one),
+and slot name (which must exactly match the name specified in your YAML settings).
+- Press "CONNECT".
+- Once connected, you will get a pop-up that will let you view important information from your YAML settings.
+- Press "DONE" to start the game.
 
-## 7. Start the game
+After you've connected for the first time, the save file will be visible in the Randomizer menu.
+Pressing "PLAY" will automatically connect to the room, and the "OPTIONS" button will let you review your options
+as well as change the connection info if needed.
 
-Once you are connected to a room, the matching Story campaign may be started.
-A fresh campaign should be used when connecting to a new room.
-It does not necessarily need to be an entirely fresh save file,
-though using a separate save file (or backup) is encouraged.
-A Randomizer campaign should never be loaded without Randomizer enabled and connected - 
-doing so may irreversibly break the campaign's save data.
+## 6b. Continue a saved game from before 1.7.0
 
-For details on everything that gets randomized,
-see the [game description page](/games/Rain%20World/info/en).
+If you have a game that was played before the 1.7.0 update to the mod:
+
+Make sure you are on the same save file that you were on previously, and connect to the server in the new game screen. 
+If the Multiworld and slot name match an existing save file, you will be prompted to load from it. 
+After you do this, the save will appear in the continue screen from then on.
+
+**Each time you play**, you must be on the same Rain World save slot that your previous save existed on. 
+It will still be linked to the story mode campaign you created originally, so don't play or delete it from the story mode menu.
