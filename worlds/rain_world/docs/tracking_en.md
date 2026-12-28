@@ -11,7 +11,7 @@ Food quest and passages are under their own nodes.
 
 ## PopTracker
 A PopTracker pack is currently maintained by
-[ThePirateJaz](https://github.com/ThePirateJaz/Rain-World-PopTracker/releases).
+[Solar Sloth](https://github.com/jdmccork/Rain-World-PopTracker/releases).
 
 See [the PopTracker repository](https://github.com/black-sliver/PopTracker)
 for how to install and use PopTracker.
