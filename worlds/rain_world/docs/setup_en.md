@@ -1,4 +1,6 @@
 # Rain World Setup Guide
+This is a general guide for setting this game up with Archipelago. 
+For more information about the randomizer, see the [Documentation Hub](README.md). 
 
 ## 1. Locate relevant directories
 

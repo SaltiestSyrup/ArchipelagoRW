@@ -6,19 +6,23 @@ meaning that these items will not necessarily appear in their normal locations.
 For instance, echoes do not necessarily increase karma,
 and completing a passage does not necessarily award a fast-travel token.
 
-| Item                                                        | Name                          | Count                                   |
-|-------------------------------------------------------------|-------------------------------|-----------------------------------------|
-| Karma cap increases                                         | `Karma`                       | Eight, plus `extra_karma_cap_increases` |
-| Gate keys                                                   | `Gate: REGION_A to REGION_B`  | One per accessible gate                 |
-| Fast-travel tokens                                          | `Passage token: PASSAGE_NAME` | One per accessible passage              |
-| The Mark of Communication                                   | `The Mark`                    | One                                     |
-| The Neuron Fly glow                                         | `The Glow`                    | One                                     |
-| Green Neuron Fly / Slag key                                 | `Slag key`                    | One, for Hunter only                    |
-| Artificer's citizen ID drone ("Sofanthiel")                 | `Citizen ID drone`            | One, for Artificer only                 |
-| Increased cycle duration and reduced shelter failure chance | `Longer cycles`               | One, for Rivulet only                   |
-| Rarefaction Cell                                            | `Rarefaction Cell`            | One, for Rivulet only                   |
-| Spearmaster's unique data pearl                             | `Spearmaster's Pearl`         | One, for Spearmaster only               |
-| Moon's final message to the local group                     | `Moon's final message`        | One, for Spearmaster only               |
+| Item                                                        | Name                          | Count                                                           |
+|-------------------------------------------------------------|-------------------------------|-----------------------------------------------------------------|
+| Karma cap increases                                         | `Karma`                       | Eight, plus `extra_karma_cap_increases`                         |
+| Ripple cap increases                                        | `Ripple`                      | Twelve, plus `extra_karma_cap_increases`                        |
+| Scavenger Karma increases                                   | `Scavenger Karma`             | Five, for Artificer only if `artificer_scavenger_karma` enabled |
+| Gate keys                                                   | `Gate: REGION_A to REGION_B`  | One per accessible gate                                         |
+| Fast-travel tokens                                          | `Passage token: PASSAGE_NAME` | One per accessible passage                                      |
+| The Mark of Communication                                   | `The Mark`                    | One                                                             |
+| The Neuron Fly glow                                         | `The Glow`                    | One                                                             |
+| Green Neuron Fly / Slag key                                 | `Slag key`                    | One, for Hunter only                                            |
+| Artificer's citizen ID drone ("Sofanthiel")                 | `Citizen ID drone`            | One, for Artificer only or if Metropolis is randomized          |
+| Increased cycle duration and reduced shelter failure chance | `Longer cycles`               | One, for Rivulet only                                           |
+| Rarefaction Cell                                            | `Rarefaction Cell`            | One, for Rivulet only                                           |
+| Spearmaster's unique data pearl                             | `Spearmaster's Pearl`         | One, for Spearmaster only                                       |
+| Moon's final message to the local group                     | `Moon's final message`        | One, for Spearmaster only                                       |
+| Progress towards the Weaver ability                         | `Progressive Weaver`          | One, for Watcher only if `weaver_randomized` enabled            |
+| Targeted dynamic warp ability                               | `Dial Warp Ability`           | One, for Watcher only                                           |
 
 ### Expedition Perks
 Optionally, certain perks present in the game's Expedition mode can be added to the item pool.

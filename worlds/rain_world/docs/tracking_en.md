@@ -20,7 +20,6 @@ for how to install and use PopTracker.
 Rain World supports the Universal Tracker (UT).
 To install it:
 1. Download a release of UT [from GitHub](https://github.com/FarisTheAncient/Archipelago/releases).
-Rain World's compatibility with UT has been tested with UT v0.2.26 and AP 0.6.6.
 2. Place the `.apworld` into the `worlds` folder of your AP installation.
 
 To use it in a multiworld:

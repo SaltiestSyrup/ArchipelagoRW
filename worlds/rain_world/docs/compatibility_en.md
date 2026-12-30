@@ -14,19 +14,19 @@ Compatibility may change over time.
 Incompatible mods may be supported in future versions.
 Mods not listed here are probably compatible.
 
-| Mod                                | Compatibility | Notes                                                                                                                      |
-|------------------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------|
-| Expedition (Downpour)              | N/A           | Archipelago does not work in Expedition mode, but simply having the mod enabled is fine.                                   |
-| More Slugcats Expansion (Downpour) | Full          | Make sure that the `Game state` setting in your player YAML file matches whether you have More Slugcats Expansion enabled. |
-| The Watcher                        | N/A           | Archipelago does not currently work in Watcher's campaign, but simply having hte mod enabled is fine.                      |
-| Echo Room Randomizer               | Incompatible  |                                                                                                                            |
-| Enemy Randomizer                   | Weak          | Food quest and passage check logic relies on knowing where creatures can be found. These checks will have broken logic.    |
-| Gate Karma Randomizer              | Incompatible  |                                                                                                                            |
-| Item Randomizer                    | Incompatible  |                                                                                                                            |
-| Iterator Room Randomizer           | Incompatible  |                                                                                                                            |
-| Lizard Randomizer                  | Incompatible  |                                                                                                                            |
-| Region Randomizer                  | Incompatible  |                                                                                                                            |
-| Room Randomizer                    | Weak          | Certain intra-region logic is broken, regardless of settings.  It may or may not cause a softlock.                         |
-| Slugcat Randomizer                 | Weak          | Some checks can only be done by certain slugcats.                                                                          |
-|                                    |               |                                                                                                                            |
+| Mod                                              | Compatibility | Notes                                                                                                                                                                                                     |
+|--------------------------------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| More Slugcats Expansion (Downpour) / The Watcher | Full          | Make sure that the `is_msc_enabled` and `is_watcher_enabled` are set appropriately in the yaml.                                                                                                           |
+| Jolly Co-op (Downpour)                           | Full          |                                                                                                                                                                                                           |
+| Expedition (Downpour)                            | N/A           | The Archipelago does not work in Expedition mode, but simply having the mod enabled is fine.                                                                                                              |
+| Rain Meadow                                      | Incompatible  | The Archipelago has no inbuilt support for online co-op multiplayer via Rain Meadow. Use Jolly Co-op with some remote play service instead.                                                               |
+| Echo Room Randomizer                             | Incompatible  | Logic expects all echoes to be found in their normal positions.                                                                                                                                           |
+| Enemy Randomizer                                 | Weak          | Food quest and passage check logic relies on knowing where creatures can be found. Logic for these checks will be broken.                                                                                 |
+| Gate Karma Randomizer                            | Incompatible  | Logic will either expect gates to have their default karma values, or will override them entirely.                                                                                                        |
+| Item Randomizer                                  | Incompatible  |                                                                                                                                                                                                           |
+| Iterator Room Randomizer                         | Incompatible  | Logic expects iterators to be found in their normal positions.                                                                                                                                            |
+| Lizard Randomizer                                | Incompatible  |                                                                                                                                                                                                           |
+| Region Randomizer                                | Incompatible  | Logic expects all region gates to be connected normally.                                                                                                                                                  |
+| Room Randomizer                                  | Weak          | Logic does not function if rooms are randomized between regions, but in-region randomization may be partially functional. Have it randomize per-cycle to guarantee all rooms are at some point reachable. |
+| Slugcat Randomizer                               | Weak          | Some checks can only be done by certain slugcats.                                                                                                                                                         |
 
